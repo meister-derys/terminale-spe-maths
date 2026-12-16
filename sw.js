@@ -1,6 +1,6 @@
 /* Hors ligne : la page, les démonstrations et KaTeX sont gardés sur l'appareil. Les appels au serveur ne sont jamais mis en cache. */
-const V='ts-v1';
-const FILES=['./','index.html','demonstrations.html','katex/katex.min.css','katex/katex.min.js','katex/auto-render.min.js'];
+const V='ts-v2';
+const FILES=['./','index.html','demonstrations.html','formulaire.html','algorithmes.html','annexe.css','katex/katex.min.css','katex/katex.min.js','katex/auto-render.min.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

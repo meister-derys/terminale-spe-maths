@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algorithmes Python</title>
+<meta name="theme-color" content="#16171d">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="annexe.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="katex/auto-render.min.js"></script>
+<style>
+.code{display:block;width:100%;min-height:200px;margin-top:12px;padding:10px 12px;font:15px/1.5 var(--mono);border:var(--ink);border-radius:8px;background:#fbfaf5;color:var(--fg);resize:vertical;tab-size:4;white-space:pre;overflow:auto}
+.out{margin:10px 0 0;padding:10px 12px;font:14px/1.45 var(--mono);background:#16171d;color:#f4efe3;border-radius:8px;white-space:pre-wrap;overflow-x:auto;min-height:1em}
+.out:empty{display:none}
+.verdict{margin-top:10px;padding:10px 12px;border-radius:8px;border:1.5px solid var(--fg);font-weight:600}
+.verdict.ok{background:#dff2e7}.verdict.ko{background:#fde3dc}.verdict:empty{display:none}
+.carte.fait h2::after{content:'✓';display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin-left:10px;border-radius:50%;background:var(--ok);color:#fff;font-size:1rem;vertical-align:middle}
+.sol{margin-top:10px}.sol pre{font:14px/1.45 var(--mono);background:var(--soft);border:1.5px solid var(--fg);border-radius:8px;padding:10px 12px;overflow-x:auto}
+.etat{margin-top:16px;font-weight:600}
+</style>
+</head><body><div class="in">
+<div class="top"><span>Terminale spécialité mathématiques</span><a href="./">Retour au site</a></div>
+<p class="kicker">Programme · algorithmique</p>
+<h1>Algorithmes <mark>Python</mark></h1>
+<p class="lead">Les algorithmes du programme de spécialité. Complète le code (remplace les <code>...</code>), lance-le avec « Exécuter », puis « Vérifier » teste ta fonction sur plusieurs cas. Python tourne dans la page ; il faut une connexion pour le charger la première fois (une dizaine de secondes).</p>
+<p class="etat" id="etat" aria-live="polite"></p>
+<ul class="toc" id="toc"></ul>
+<div id="algos"></div>
+<p class="note contact" style="margin-top:30px">Une question ? Écris-moi : <a href="mailto:misterderys94@gmail.com">misterderys94@gmail.com</a> ou <a href="mailto:deryser39@gmail.com">deryser39@gmail.com</a>. M. Derys</p>
+</div>
+<script>
+/* Chaque algorithme : énoncé, code de départ (avec des ...), test Python caché (assert avec message), solution. */
+const ALGOS=[
+{id:'terme',c:'ana',ch:'Suites',t:'Calculer un terme d’une suite récurrente',
+ e:String.raw`La suite $(u_n)$ est définie par $u_0=2$ et $u_{n+1}=0{,}5\,u_n+3$. Compléter la fonction <code>terme(n)</code> qui renvoie $u_n$.`,
+ d:`def terme(n):
+    u = 2
+    for k in range(n):
+        u = ...
+    return u
+
+print(terme(1), terme(2), terme(10))`,
+ v:`assert terme(0) == 2, "terme(0) devrait valoir 2."
+assert abs(terme(1) - 4) < 1e-9, "terme(1) devrait valoir 0,5 × 2 + 3 = 4."
+assert abs(terme(2) - 5) < 1e-9, "terme(2) devrait valoir 5."
+assert abs(terme(20) - (6 - 4 * 0.5**20)) < 1e-9, "terme(20) est faux."`,
+ s:`def terme(n):
+    u = 2
+    for k in range(n):
+        u = 0.5 * u + 3
+    return u`},
+{id:'liste',c:'ana',ch:'Suites',t:'Liste des premiers termes',
+ e:String.raw`Même suite. Compléter <code>termes(n)</code> qui renvoie la liste $[u_0,u_1,\dots,u_n]$ (elle a $n+1$ éléments). Que conjecturer sur la limite ?`,
+ d:`def termes(n):
+    u = 2
+    L = [u]
+    for k in range(n):
+        u = 0.5 * u + 3
+        L.append(...)
+    return L
+
+print(termes(10))`,
+ v:`L = termes(5)
+assert isinstance(L, list), "termes doit renvoyer une liste."
+assert len(L) == 6, "termes(5) doit contenir 6 termes : de u0 à u5."
+assert L[0] == 2 and abs(L[1] - 4) < 1e-9 and abs(L[5] - (6 - 4 * 0.5**5)) < 1e-9, "Les termes sont faux."`,
+ s:`def termes(n):
+    u = 2
+    L = [u]
+    for k in range(n):
+        u = 0.5 * u + 3
+        L.append(u)
+    return L`},
+{id:'seuil',c:'ana',ch:'Suites',t:'Algorithme de seuil',
+ e:String.raw`Un capital de $1$ (millier d’euros) augmente de $5\,\%$ par an : $u_0=1$, $u_{n+1}=1{,}05\,u_n$. Compléter <code>seuil(A)</code> qui renvoie le plus petit $n$ tel que $u_n\geqslant A$.`,
+ d:`def seuil(A):
+    n = 0
+    u = 1
+    while u < A:
+        u = ...
+        n = ...
+    return n
+
+print(seuil(2))`,
+ v:`assert seuil(1) == 0, "seuil(1) devrait valoir 0 : u0 = 1 est déjà supérieur ou égal à 1."
+assert seuil(2) == 15, "seuil(2) devrait valoir 15 (le capital double en 15 ans)."
+assert seuil(10) == 48, "seuil(10) devrait valoir 48."`,
+ s:`def seuil(A):
+    n = 0
+    u = 1
+    while u < A:
+        u = 1.05 * u
+        n = n + 1
+    return n`},
+{id:'binom',c:'pro',ch:'Dénombrement',t:'Factorielle et coefficients binomiaux',
+ e:String.raw`Compléter <code>fact(n)</code> qui renvoie $n!$, puis <code>binom(n, k)</code> qui renvoie $\binom nk=\dfrac{n!}{k!\,(n-k)!}$ (utiliser la division entière <code>//</code>).`,
+ d:`def fact(n):
+    f = 1
+    for k in range(1, n + 1):
+        f = ...
+    return f
+
+def binom(n, k):
+    return ...
+
+print(fact(5), binom(5, 2))`,
+ v:`assert fact(0) == 1, "fact(0) doit valoir 1."
+assert fact(5) == 120, "fact(5) doit valoir 120."
+assert binom(5, 2) == 10, "binom(5, 2) doit valoir 10."
+assert binom(10, 0) == 1 and binom(10, 10) == 1, "binom(n, 0) et binom(n, n) valent 1."
+assert binom(20, 7) == 77520, "binom(20, 7) doit valoir 77520."`,
+ s:`def fact(n):
+    f = 1
+    for k in range(1, n + 1):
+        f = f * k
+    return f
+
+def binom(n, k):
+    return fact(n) // (fact(k) * fact(n - k))`},
+{id:'dicho',c:'ana',ch:'Continuité',t:'Méthode de dichotomie',
+ e:String.raw`L’équation $x^3+x-1=0$ a une unique solution $\alpha$ dans $[0\,;1]$. Compléter <code>dicho(f, a, b, e)</code> qui renvoie un encadrement $[a\,;b]$ de $\alpha$ d’amplitude inférieure à $e$.`,
+ d:`def f(x):
+    return x**3 + x - 1
+
+def dicho(f, a, b, e):
+    while b - a >= e:
+        m = (a + b) / 2
+        if f(a) * f(m) <= 0:
+            b = ...
+        else:
+            a = ...
+    return a, b
+
+print(dicho(f, 0, 1, 0.001))`,
+ v:`a, b = dicho(f, 0, 1, 0.001)
+assert b - a < 0.001, "L'amplitude de l'encadrement doit être inférieure à e = 0,001."
+assert a <= 0.6823278 <= b, "L'encadrement ne contient pas la solution (environ 0,6823)."
+a, b = dicho(lambda x: x*x - 2, 1, 2, 1e-6)
+assert a <= 2**0.5 <= b and b - a < 1e-6, "dicho doit marcher pour n'importe quelle fonction f."`,
+ s:`def f(x):
+    return x**3 + x - 1
+
+def dicho(f, a, b, e):
+    while b - a >= e:
+        m = (a + b) / 2
+        if f(a) * f(m) <= 0:
+            b = m
+        else:
+            a = m
+    return a, b`},
+{id:'newton',c:'ana',ch:'Dérivation, convexité',t:'Méthode de Newton',
+ e:String.raw`Pour approcher une solution de $f(x)=0$, on part de $x_0$ et on remplace $x$ par l’abscisse où la tangente coupe l’axe : $x\leftarrow x-\dfrac{f(x)}{f'(x)}$. Compléter <code>newton(f, fp, x, n)</code> ($fp$ est la dérivée, $n$ le nombre d’étapes).`,
+ d:`def newton(f, fp, x, n):
+    for k in range(n):
+        x = ...
+    return x
+
+print(newton(lambda x: x*x - 2, lambda x: 2*x, 1, 5))`,
+ v:`r = newton(lambda x: x*x - 2, lambda x: 2*x, 1, 6)
+assert abs(r - 2**0.5) < 1e-12, "Avec f(x) = x² - 2 et x0 = 1, on doit trouver racine de 2."
+assert newton(lambda x: x*x - 2, lambda x: 2*x, 1, 0) == 1, "Avec n = 0 étape, on renvoie x0."
+assert abs(newton(lambda x: x*x - 2, lambda x: 2*x, 1, 1) - 1.5) < 1e-12, "Après une étape depuis 1, on doit obtenir 1,5."`,
+ s:`def newton(f, fp, x, n):
+    for k in range(n):
+        x = x - f(x) / fp(x)
+    return x`},
+{id:'rect',c:'ana',ch:'Calcul intégral',t:'Méthode des rectangles',
+ e:String.raw`On approche $\displaystyle\int_a^b f(x)\,\mathrm dx$ par la somme des aires de $n$ rectangles de largeur $h=\dfrac{b-a}n$ et de hauteur $f(a+kh)$. Compléter <code>rectangles(f, a, b, n)</code>. Comparer avec $\displaystyle\int_0^1x^2\,\mathrm dx=\dfrac13$.`,
+ d:`def rectangles(f, a, b, n):
+    h = (b - a) / n
+    s = 0
+    for k in range(n):
+        s = s + ...
+    return s
+
+print(rectangles(lambda x: x**2, 0, 1, 1000))`,
+ v:`r = rectangles(lambda x: x**2, 0, 1, 1000)
+assert abs(r - 1/3) < 0.001, "Avec n = 1000, on doit trouver environ 0,333."
+import math
+assert abs(rectangles(math.exp, 0, 1, 10000) - (math.e - 1)) < 0.001, "L'intégrale de exp entre 0 et 1 vaut e - 1 ≈ 1,718."`,
+ s:`def rectangles(f, a, b, n):
+    h = (b - a) / n
+    s = 0
+    for k in range(n):
+        s = s + h * f(a + k * h)
+    return s`},
+{id:'simul',c:'pro',ch:'Loi binomiale, concentration',t:'Simuler une loi binomiale',
+ e:String.raw`<code>random()</code> renvoie un réel au hasard dans $[0\,;1[$ : <code>random() &lt; p</code> est vrai avec la probabilité $p$. Compléter <code>simul(n, p)</code> qui renvoie le nombre de succès sur $n$ épreuves, puis <code>moyenne(n, p, N)</code> qui renvoie la moyenne de $N$ simulations. Comparer avec $E(X)=np$.`,
+ d:`from random import random
+
+def simul(n, p):
+    x = 0
+    for k in range(n):
+        if random() < p:
+            x = ...
+    return x
+
+def moyenne(n, p, N):
+    s = 0
+    for i in range(N):
+        s = s + ...
+    return s / N
+
+print(simul(20, 0.3), moyenne(20, 0.3, 1000))`,
+ v:`assert simul(10, 0) == 0 and simul(10, 1) == 10, "Avec p = 0 aucun succès, avec p = 1 que des succès."
+m = moyenne(20, 0.3, 4000)
+assert abs(m - 6) < 0.3, "La moyenne de simulations de B(20 ; 0,3) doit être proche de np = 6 (trouvé : " + str(round(m, 2)) + ")."`,
+ s:`from random import random
+
+def simul(n, p):
+    x = 0
+    for k in range(n):
+        if random() < p:
+            x = x + 1
+    return x
+
+def moyenne(n, p, N):
+    s = 0
+    for i in range(N):
+        s = s + simul(n, p)
+    return s / N`}
+];
+
+/* ----- Python dans un worker : un programme qui ne s'arrête pas est coupé au bout de 8 s ----- */
+const BASE='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
+const RUNNER=`
+import sys, io, json, traceback
+def __lancer(src, test):
+    out = io.StringIO(); old = sys.stdout; sys.stdout = out
+    res = {"ok": True, "err": "", "test": ""}
+    g = {"__name__": "__main__"}
+    try:
+        exec(compile(src, "programme", "exec"), g)
+        if test:
+            try:
+                exec(compile(test, "verif", "exec"), g); res["test"] = "ok"
+            except AssertionError as a:
+                res["test"] = str(a) or "Résultat incorrect."
+            except Exception as ex:
+                res["test"] = type(ex).__name__ + " : " + str(ex)
+    except Exception as ex:
+        res["ok"] = False
+        ligne = ex.lineno if isinstance(ex, SyntaxError) else next((f.lineno for f in reversed(traceback.extract_tb(ex.__traceback__)) if f.filename == "programme"), None)
+        res["err"] = type(ex).__name__ + " : " + str(ex) + (" (ligne " + str(ligne) + ")" if ligne else "")
+    finally:
+        sys.stdout = old
+    res["out"] = out.getvalue()[-5000:]
+    return json.dumps(res)
+`;
+const OUVRIER=`importScripts("${BASE}pyodide.js");
+const pret=loadPyodide({indexURL:"${BASE}"}).then(p=>{p.runPython(${JSON.stringify(RUNNER)});return p});
+onmessage=async e=>{try{const p=await pret;const f=p.globals.get("__lancer");const r=f(e.data.code,e.data.test||"");f.destroy();postMessage(JSON.parse(r))}catch(err){postMessage({ok:false,err:String(err),out:""})}};`;
+let ouvrier=null,charge=false;
+const etat=document.getElementById('etat');
+function nouvelOuvrier(){ouvrier=new Worker(URL.createObjectURL(new Blob([OUVRIER],{type:'text/javascript'})));charge=false}
+function lancer(code,test){
+  if(!ouvrier)nouvelOuvrier();
+  if(!charge)etat.textContent='Chargement de Python…';
+  return new Promise(ok=>{
+    const limite=setTimeout(()=>{ouvrier.terminate();ouvrier=null;etat.textContent='';ok({ok:false,err:'Le programme ne s’arrête pas au bout de 8 secondes : boucle infinie ? (vérifie la condition du while)',out:''})},charge?8000:60000);
+    ouvrier.onmessage=e=>{clearTimeout(limite);charge=true;etat.textContent='';ok(e.data)};
+    ouvrier.onerror=()=>{clearTimeout(limite);ouvrier=null;etat.textContent='';ok({ok:false,err:'Python n’a pas pu se charger : vérifie la connexion.',out:''})};
+    ouvrier.postMessage({code,test});
+  });
+}
+
+/* ----- Page ----- */
+const lire=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const ecrire=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const faits=lire('ts.algo.faits',[]);
+document.getElementById('toc').innerHTML=ALGOS.map(a=>`<li class="${a.c}"><a href="#a-${a.id}">${esc(a.t)}</a></li>`).join('');
+document.getElementById('algos').innerHTML=ALGOS.map((a,i)=>`<section class="carte ${a.c}${faits.includes(a.id)?' fait':''}" id="a-${a.id}" data-i="${i}">
+  <h2><span class="no">${i+1}</span>${esc(a.t)}</h2><p class="note">${esc(a.ch)}</p><p>${a.e}</p>
+  <textarea class="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code Python : ${esc(a.t)}" rows="${a.d.split('\n').length+1}"></textarea>
+  <div class="row" style="margin-top:10px"><button type="button" class="b p" data-a="run">Exécuter</button><button type="button" class="b" data-a="verif">Vérifier</button><button type="button" class="b" data-a="tab" title="Insérer 4 espaces">Tab ⇥</button><button type="button" class="b" data-a="sol">Solution</button><button type="button" class="b" data-a="reset">Recommencer</button></div>
+  <pre class="out" aria-live="polite"></pre><div class="verdict" aria-live="polite"></div><div class="sol" hidden><pre></pre></div></section>`).join('');
+document.querySelectorAll('.carte').forEach(c=>{
+  const a=ALGOS[c.dataset.i],ta=c.querySelector('textarea');ta.value=lire('ts.algo.'+a.id,a.d);
+  c.querySelector('.sol pre').textContent=a.s;
+  ta.addEventListener('input',()=>ecrire('ts.algo.'+a.id,ta.value));
+  ta.addEventListener('keydown',e=>{
+    if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();insere(ta,'    ')}
+    else if(e.key==='Enter'){e.preventDefault();const av=ta.value.slice(0,ta.selectionStart),l=av.slice(av.lastIndexOf('\n')+1),ind=l.match(/^\s*/)[0];insere(ta,'\n'+ind+(/:\s*$/.test(l)?'    ':''))}
+  });
+});
+function insere(ta,s){const a=ta.selectionStart,b=ta.selectionEnd;ta.setRangeText(s,a,b,'end');ta.dispatchEvent(new Event('input'));ta.focus()}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;const c=b.closest('.carte'),a=ALGOS[c.dataset.i],ta=c.querySelector('textarea');
+  const out=c.querySelector('.out'),ver=c.querySelector('.verdict');
+  if(b.dataset.a==='tab'){insere(ta,'    ');return}
+  if(b.dataset.a==='sol'){const s=c.querySelector('.sol');s.hidden=!s.hidden;b.textContent=s.hidden?'Solution':'Cacher la solution';return}
+  if(b.dataset.a==='reset'){if(!confirm('Remettre le code de départ ?'))return;ta.value=a.d;ecrire('ts.algo.'+a.id,a.d);out.textContent='';ver.textContent='';ver.className='verdict';return}
+  const test=b.dataset.a==='verif';
+  c.querySelectorAll('button').forEach(x=>x.disabled=true);out.textContent='';ver.textContent='';ver.className='verdict';
+  const r=await lancer(ta.value,test?a.v:'');
+  c.querySelectorAll('button').forEach(x=>x.disabled=false);
+  out.textContent=(r.out||'')+(r.ok?'':(r.out?'\n':'')+'Erreur : '+r.err);
+  if(!test)return;
+  const reste=/\.\.\./.test(ta.value)?'Il reste des ... à remplacer. ':'';
+  if(!r.ok){ver.className='verdict ko';ver.textContent=reste+'Le programme s’arrête sur une erreur : corrige-la d’abord.';return}
+  if(r.test==='ok'){ver.className='verdict ok';ver.textContent='Bravo : ta fonction passe tous les tests.';if(!faits.includes(a.id)){faits.push(a.id);ecrire('ts.algo.faits',faits)}c.classList.add('fait')}
+  else{ver.className='verdict ko';ver.textContent=reste+r.test}
+});
+window.addEventListener('load',()=>{if(window.renderMathInElement)renderMathInElement(document.getElementById('algos'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,strict:'ignore'})});
+if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body></html>

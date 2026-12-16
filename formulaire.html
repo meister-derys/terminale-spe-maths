@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulaire</title>
+<meta name="theme-color" content="#16171d">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="annexe.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="katex/auto-render.min.js"></script>
+</head><body><div class="in">
+<div class="top"><span>Terminale spécialité mathématiques</span><a href="./">Retour au site</a></div>
+<p class="kicker">Bac 2027 · à savoir par cœur</p>
+<h1>Le <mark>formulaire</mark></h1>
+<p class="lead">Les formules et résultats de cours de l’année, chapitre par chapitre. Le bac n’en fournit aucun : tout ceci est à connaître. Pour l’imprimer : bouton ci-dessous (une page par domaine environ).</p>
+<div class="row noprint" style="margin-top:16px"><button type="button" class="b p" onclick="print()">Imprimer</button></div>
+<ul class="toc">
+  <li class="ana"><a href="#suites">Suites</a></li><li class="ana"><a href="#fonctions">Fonctions</a></li><li class="ana"><a href="#integrales">Intégrales</a></li>
+  <li class="geo"><a href="#espace">Espace</a></li><li class="pro"><a href="#probas">Dénombrement et probabilités</a></li>
+</ul>
+
+<section class="carte ana" id="suites"><h2><span class="no">1</span>Suites et récurrence</h2>
+<h3>Récurrence</h3>
+<p>Initialisation : $\mathcal P(n_0)$ vraie. Hérédité : pour un $n\geqslant n_0$ fixé, si $\mathcal P(n)$ est vraie alors $\mathcal P(n+1)$ est vraie. Conclusion : $\mathcal P(n)$ vraie pour tout $n\geqslant n_0$.</p>
+<h3>Suites arithmétiques et géométriques</h3>
+<div class="tab"><table class="f"><tr><th></th><th>Arithmétique de raison $r$</th><th>Géométrique de raison $q$</th></tr>
+<tr><td>Relation</td><td>$u_{n+1}=u_n+r$</td><td>$u_{n+1}=q\,u_n$</td></tr>
+<tr><td>Terme général</td><td>$u_n=u_p+(n-p)r$</td><td>$u_n=u_p\,q^{\,n-p}$</td></tr>
+<tr><td>Somme</td><td>$1+2+\dots+n=\dfrac{n(n+1)}2$</td><td>$1+q+\dots+q^n=\dfrac{1-q^{n+1}}{1-q}\ (q\neq1)$</td></tr></table></div>
+<p>Somme de termes consécutifs : arithmétique, $\text{nombre de termes}\times\dfrac{\text{premier}+\text{dernier}}2$ ; géométrique, $\text{premier}\times\dfrac{1-q^{\text{nombre de termes}}}{1-q}$.</p>
+<h3>Inégalité de Bernoulli</h3>
+<p>Pour $a>0$ et $n\in\mathbb N$ : $(1+a)^n\geqslant1+na$.</p>
+</section>
+
+<section class="carte ana"><h2><span class="no">3</span>Limites de suites</h2>
+<ul>
+<li>$\lim\limits_{n\to+\infty}\dfrac1n=\lim\limits_{n\to+\infty}\dfrac1{\sqrt n}=\lim\limits_{n\to+\infty}\dfrac1{n^k}=0$ ; $\lim\limits_{n\to+\infty}n^k=\lim\limits_{n\to+\infty}\sqrt n=+\infty$ ($k\geqslant1$).</li>
+<li>Suite $(q^n)$ : si $q>1$, limite $+\infty$ ; si $q=1$, limite $1$ ; si $-1\lt q\lt 1$, limite $0$ ; si $q\leqslant-1$, pas de limite.</li>
+<li>Formes indéterminées : $\infty-\infty$, $0\times\infty$, $\dfrac\infty\infty$, $\dfrac00$.</li>
+<li>Comparaison : si $u_n\geqslant v_n$ à partir d’un rang et $v_n\to+\infty$, alors $u_n\to+\infty$ (de même vers $-\infty$ avec $u_n\leqslant v_n$).</li>
+<li>Gendarmes : si $v_n\leqslant u_n\leqslant w_n$ à partir d’un rang et $v_n,w_n\to\ell$, alors $u_n\to\ell$.</li>
+<li>Convergence monotone : croissante et majorée $\Rightarrow$ converge ; décroissante et minorée $\Rightarrow$ converge. Croissante non majorée $\Rightarrow$ tend vers $+\infty$.</li>
+<li>Si $u_{n+1}=f(u_n)$, $(u_n)$ converge vers $\ell$ et $f$ est continue en $\ell$, alors $f(\ell)=\ell$.</li>
+</ul></section>
+
+<section class="carte ana" id="fonctions"><h2><span class="no">4</span>Limites de fonctions</h2>
+<ul>
+<li>$\lim\limits_{x\to+\infty}\mathrm e^x=+\infty$, $\lim\limits_{x\to-\infty}\mathrm e^x=0$ ; $\lim\limits_{x\to0^+}\dfrac1x=+\infty$, $\lim\limits_{x\to0^-}\dfrac1x=-\infty$.</li>
+<li>Croissances comparées ($n\geqslant1$) : $\lim\limits_{x\to+\infty}\dfrac{\mathrm e^x}{x^n}=+\infty$, $\lim\limits_{x\to-\infty}x^n\mathrm e^x=0$, $\lim\limits_{x\to+\infty}\dfrac{\ln x}{x^n}=0$, $\lim\limits_{x\to0^+}x^n\ln x=0$.</li>
+<li>$\lim\limits_{x\to0}\dfrac{\mathrm e^x-1}x=1$, $\lim\limits_{x\to0}\dfrac{\ln(1+x)}x=1$, $\lim\limits_{x\to0}\dfrac{\sin x}x=1$.</li>
+<li>Polynôme ou quotient de polynômes en $\pm\infty$ : limite du (quotient des) terme(s) de plus haut degré.</li>
+<li>Asymptotes : $\lim\limits_{x\to\pm\infty}f(x)=b$ : droite $y=b$ ; $\lim\limits_{x\to a}f(x)=\pm\infty$ : droite $x=a$.</li>
+<li>Composition : si $\lim\limits_{x\to a}u(x)=b$ et $\lim\limits_{X\to b}v(X)=c$, alors $\lim\limits_{x\to a}v(u(x))=c$.</li>
+</ul></section>
+
+<section class="carte ana"><h2><span class="no">5</span>Continuité</h2>
+<ul>
+<li>Dérivable $\Rightarrow$ continue (la réciproque est fausse : $|x|$ en $0$).</li>
+<li>Théorème des valeurs intermédiaires : $f$ continue sur $[a\,;b]$, $k$ entre $f(a)$ et $f(b)$ : l’équation $f(x)=k$ a au moins une solution dans $[a\,;b]$. Si de plus $f$ est strictement monotone : exactement une.</li>
+</ul></section>
+
+<section class="carte ana"><h2><span class="no">6</span>Dérivabilité</h2>
+<div class="tab"><table class="f"><tr><th>$f(x)$</th><th>$f'(x)$</th><th>$f(x)$</th><th>$f'(x)$</th></tr>
+<tr><td>$x^n$ ($n\in\mathbb Z$)</td><td>$nx^{n-1}$</td><td>$\sqrt x$</td><td>$\dfrac1{2\sqrt x}$ ($x>0$)</td></tr>
+<tr><td>$\dfrac1x$</td><td>$-\dfrac1{x^2}$</td><td>$\mathrm e^x$</td><td>$\mathrm e^x$</td></tr>
+<tr><td>$\ln x$</td><td>$\dfrac1x$</td><td>$\sin x$ ; $\cos x$</td><td>$\cos x$ ; $-\sin x$</td></tr></table></div>
+<div class="tab"><table class="f"><tr><th>Opération</th><th>Dérivée</th><th>Composée</th><th>Dérivée</th></tr>
+<tr><td>$uv$</td><td>$u'v+uv'$</td><td>$\mathrm e^{u}$</td><td>$u'\mathrm e^{u}$</td></tr>
+<tr><td>$\dfrac uv$</td><td>$\dfrac{u'v-uv'}{v^2}$</td><td>$\ln u$ ($u>0$)</td><td>$\dfrac{u'}u$</td></tr>
+<tr><td>$\dfrac1v$</td><td>$-\dfrac{v'}{v^2}$</td><td>$u^n$ ; $\sqrt u$</td><td>$nu'u^{n-1}$ ; $\dfrac{u'}{2\sqrt u}$</td></tr>
+<tr><td>$f(ax+b)$</td><td>$af'(ax+b)$</td><td>$v\circ u$</td><td>$u'\times v'\circ u$</td></tr></table></div>
+<p>Tangente en $a$ : $y=f'(a)(x-a)+f(a)$.</p>
+</section>
+
+<section class="carte ana"><h2><span class="no">7</span>Convexité</h2>
+<ul>
+<li>$f$ convexe sur $I$ $\iff$ $f'$ croissante sur $I$ $\iff$ $f''\geqslant0$ sur $I$ $\iff$ courbe au-dessus de ses tangentes (et en dessous de ses cordes).</li>
+<li>Concave : mêmes énoncés avec $f'$ décroissante, $f''\leqslant0$, courbe en dessous des tangentes.</li>
+<li>Point d’inflexion : la courbe traverse sa tangente ; $f''$ s’y annule en changeant de signe.</li>
+<li>Inégalités utiles : $\mathrm e^x\geqslant1+x$ pour tout $x$ ; $\ln x\leqslant x-1$ pour $x>0$.</li>
+</ul></section>
+
+<section class="carte ana"><h2><span class="no">8</span>Exponentielle et logarithme népérien</h2>
+<div class="tab"><table class="f"><tr><th>Exponentielle</th><th>Logarithme ($a,b>0$)</th></tr>
+<tr><td>$\mathrm e^{a+b}=\mathrm e^a\mathrm e^b$, $\mathrm e^{a-b}=\dfrac{\mathrm e^a}{\mathrm e^b}$</td><td>$\ln(ab)=\ln a+\ln b$, $\ln\dfrac ab=\ln a-\ln b$</td></tr>
+<tr><td>$\mathrm e^{-a}=\dfrac1{\mathrm e^a}$, $(\mathrm e^a)^n=\mathrm e^{na}$</td><td>$\ln\dfrac1a=-\ln a$, $\ln(a^n)=n\ln a$, $\ln\sqrt a=\dfrac12\ln a$</td></tr>
+<tr><td>$\mathrm e^0=1$, $\mathrm e^x>0$</td><td>$\ln1=0$, $\ln\mathrm e=1$</td></tr></table></div>
+<ul>
+<li>$y=\mathrm e^x\iff x=\ln y$ ($y>0$) ; $\mathrm e^{\ln a}=a$ ($a>0$), $\ln(\mathrm e^x)=x$.</li>
+<li>$\ln a=\ln b\iff a=b$ ; $\ln a\lt\ln b\iff a\lt b$ ; même chose pour l’exponentielle.</li>
+<li>$\ln x\lt 0$ sur $]0\,;1[$, $\ln x>0$ sur $]1\,;+\infty[$ ; $\lim\limits_{x\to0^+}\ln x=-\infty$, $\lim\limits_{x\to+\infty}\ln x=+\infty$.</li>
+<li>$q^n>A\iff n\ln q>\ln A\iff n>\dfrac{\ln A}{\ln q}$ si $q>1$ (le sens change si $0\lt q\lt 1$, car $\ln q\lt 0$).</li>
+</ul></section>
+
+<section class="carte ana"><h2><span class="no">9</span>Fonctions sinus et cosinus</h2>
+<ul>
+<li>$\cos^2x+\sin^2x=1$ ; $-1\leqslant\cos x\leqslant1$ ; $-1\leqslant\sin x\leqslant1$.</li>
+<li>Périodiques de période $2\pi$ ; $\cos$ est paire, $\sin$ est impaire : $\cos(-x)=\cos x$, $\sin(-x)=-\sin x$.</li>
+<li>$\cos(\pi-x)=-\cos x$, $\sin(\pi-x)=\sin x$, $\cos(\pi+x)=-\cos x$, $\sin(\pi+x)=-\sin x$, $\cos\left(\tfrac\pi2-x\right)=\sin x$, $\sin\left(\tfrac\pi2-x\right)=\cos x$.</li>
+<li>Valeurs : $\cos\frac\pi6=\frac{\sqrt3}2$, $\sin\frac\pi6=\frac12$ ; $\cos\frac\pi4=\sin\frac\pi4=\frac{\sqrt2}2$ ; $\cos\frac\pi3=\frac12$, $\sin\frac\pi3=\frac{\sqrt3}2$.</li>
+<li>$\cos x=\cos a\iff x=a+2k\pi$ ou $x=-a+2k\pi$ ; $\sin x=\sin a\iff x=a+2k\pi$ ou $x=\pi-a+2k\pi$ ($k\in\mathbb Z$).</li>
+<li>$(\sin(ax+b))'=a\cos(ax+b)$, $(\cos(ax+b))'=-a\sin(ax+b)$.</li>
+</ul></section>
+
+<section class="carte ana" id="integrales"><h2><span class="no">10</span>Primitives et calcul intégral</h2>
+<div class="tab"><table class="f"><tr><th>$f(x)$</th><th>Une primitive $F(x)$</th><th>$f(x)$</th><th>Une primitive $F(x)$</th></tr>
+<tr><td>$x^n$ ($n\neq-1$)</td><td>$\dfrac{x^{n+1}}{n+1}$</td><td>$\dfrac1x$ ($x>0$)</td><td>$\ln x$</td></tr>
+<tr><td>$\dfrac1{x^2}$</td><td>$-\dfrac1x$</td><td>$\dfrac1{\sqrt x}$</td><td>$2\sqrt x$</td></tr>
+<tr><td>$\mathrm e^{ax+b}$ ($a\neq0$)</td><td>$\dfrac1a\mathrm e^{ax+b}$</td><td>$\cos x$ ; $\sin x$</td><td>$\sin x$ ; $-\cos x$</td></tr>
+<tr><td>$u'\mathrm e^u$</td><td>$\mathrm e^u$</td><td>$\dfrac{u'}u$ ($u>0$)</td><td>$\ln u$</td></tr>
+<tr><td>$u'u^n$ ($n\neq-1$)</td><td>$\dfrac{u^{n+1}}{n+1}$</td><td>$\dfrac{u'}{\sqrt u}$ ; $\dfrac{u'}{u^2}$</td><td>$2\sqrt u$ ; $-\dfrac1u$</td></tr></table></div>
+<ul>
+<li>$\displaystyle\int_a^b f(x)\,\mathrm dx=F(b)-F(a)$ ; $F(x)=\displaystyle\int_a^x f(t)\,\mathrm dt$ est la primitive de $f$ qui s’annule en $a$.</li>
+<li>Linéarité, Chasles $\displaystyle\int_a^b+\int_b^c=\int_a^c$ ; positivité : $f\geqslant0$ et $a\leqslant b$ $\Rightarrow\displaystyle\int_a^b f\geqslant0$.</li>
+<li>Valeur moyenne : $\mu=\dfrac1{b-a}\displaystyle\int_a^b f(x)\,\mathrm dx$.</li>
+<li>Aire entre deux courbes ($f\geqslant g$ sur $[a\,;b]$) : $\displaystyle\int_a^b\big(f(x)-g(x)\big)\,\mathrm dx$ unités d’aire.</li>
+<li>Intégration par parties : $\displaystyle\int_a^b u v'=\big[uv\big]_a^b-\int_a^b u'v$.</li>
+</ul></section>
+
+<section class="carte ana"><h2><span class="no">2</span>Équations différentielles</h2>
+<ul>
+<li>$y'=ay$ : solutions $x\mapsto C\mathrm e^{ax}$, $C\in\mathbb R$.</li>
+<li>$y'=ay+b$ ($a\neq0$) : solutions $x\mapsto C\mathrm e^{ax}-\dfrac ba$ ; la solution constante est $-\dfrac ba$.</li>
+<li>$y'=ay+f$ : solutions = solution particulière $+$ solutions de $y'=ay$.</li>
+<li>Une condition initiale $y(x_0)=y_0$ fixe la constante $C$ : une seule solution.</li>
+</ul></section>
+
+<section class="carte geo" id="espace"><h2><span class="no">G</span>Géométrie dans l’espace</h2>
+<h3>Vecteurs, droites, plans</h3>
+<ul>
+<li>Droite passant par $A$, de vecteur directeur $\vec u$ : $M\in d\iff\overrightarrow{AM}=t\vec u$ ; représentation paramétrique $\begin{cases}x=x_A+ta\\y=y_A+tb\\z=z_A+tc\end{cases}$, $t\in\mathbb R$.</li>
+<li>Plan passant par $A$ dirigé par $\vec u,\vec v$ non colinéaires : $\overrightarrow{AM}=s\vec u+t\vec v$.</li>
+<li>$\vec u,\vec v,\vec w$ coplanaires $\iff$ l’un s’écrit comme combinaison linéaire des deux autres (si ceux-ci ne sont pas colinéaires).</li>
+<li>Milieu : $\left(\frac{x_A+x_B}2;\frac{y_A+y_B}2;\frac{z_A+z_B}2\right)$ ; $\overrightarrow{AB}(x_B-x_A;y_B-y_A;z_B-z_A)$.</li>
+</ul>
+<h3>Produit scalaire, orthogonalité, distances (repère orthonormé)</h3>
+<ul>
+<li>$\vec u\cdot\vec v=xx'+yy'+zz'=\|\vec u\|\,\|\vec v\|\cos(\vec u,\vec v)$ ; $\|\vec u\|=\sqrt{x^2+y^2+z^2}$ ; $AB=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2+(z_B-z_A)^2}$.</li>
+<li>$\vec u\cdot\vec v=\frac12\left(\|\vec u+\vec v\|^2-\|\vec u\|^2-\|\vec v\|^2\right)$ ; $\vec u\perp\vec v\iff\vec u\cdot\vec v=0$.</li>
+<li>Plan de vecteur normal $\vec n(a;b;c)$ : $ax+by+cz+d=0$. Droite orthogonale à un plan $\iff$ son vecteur directeur est colinéaire à $\vec n$.</li>
+<li>Une droite est orthogonale à un plan si elle est orthogonale à deux droites sécantes de ce plan.</li>
+<li>Projeté orthogonal $H$ de $M$ sur un plan : $H$ dans le plan et $\overrightarrow{MH}$ colinéaire à $\vec n$ ; c’est le point du plan le plus proche de $M$.</li>
+</ul></section>
+
+<section class="carte pro" id="probas"><h2><span class="no">D1</span>Dénombrement</h2>
+<div class="tab"><table class="f"><tr><th>On choisit $k$ éléments parmi $n$…</th><th>Nombre</th></tr>
+<tr><td>$k$-uplets (ordre compte, répétitions permises)</td><td>$n^k$</td></tr>
+<tr><td>$k$-uplets d’éléments distincts (arrangements)</td><td>$\dfrac{n!}{(n-k)!}=n(n-1)\cdots(n-k+1)$</td></tr>
+<tr><td>Permutations de $n$ éléments</td><td>$n!$</td></tr>
+<tr><td>Parties à $k$ éléments (combinaisons)</td><td>$\dbinom nk=\dfrac{n!}{k!\,(n-k)!}$</td></tr></table></div>
+<ul>
+<li>Un ensemble à $n$ éléments a $2^n$ parties ; $\displaystyle\sum_{k=0}^n\binom nk=2^n$.</li>
+<li>$\dbinom n0=\dbinom nn=1$, $\dbinom n1=n$, $\dbinom nk=\dbinom n{n-k}$, Pascal : $\dbinom nk=\dbinom{n-1}{k-1}+\dbinom{n-1}k$.</li>
+<li>Produit cartésien : $\mathrm{Card}(A\times B)=\mathrm{Card}(A)\times\mathrm{Card}(B)$ ; réunion disjointe : on additionne.</li>
+</ul></section>
+
+<section class="carte pro"><h2><span class="no">P</span>Probabilités</h2>
+<h3>Conditionnement (rappels de Première)</h3>
+<ul>
+<li>$P_A(B)=\dfrac{P(A\cap B)}{P(A)}$ ; $P(A\cap B)=P(A)\,P_A(B)$ ; probabilités totales : $P(B)=P(A\cap B)+P(\bar A\cap B)$.</li>
+<li>$A$ et $B$ indépendants $\iff P(A\cap B)=P(A)\,P(B)$.</li>
+</ul>
+<h3>Loi binomiale $\mathcal B(n;p)$</h3>
+<ul>
+<li>Nombre de succès dans $n$ épreuves de Bernoulli identiques et indépendantes : $P(X=k)=\dbinom nk p^k(1-p)^{n-k}$.</li>
+<li>$E(X)=np$, $V(X)=np(1-p)$, $\sigma(X)=\sqrt{np(1-p)}$. Au moins un succès : $P(X\geqslant1)=1-(1-p)^n$.</li>
+</ul>
+<h3>Sommes de variables aléatoires, concentration</h3>
+<ul>
+<li>$E(X+Y)=E(X)+E(Y)$, $E(aX+b)=aE(X)+b$, $V(aX+b)=a^2V(X)$ ; si $X,Y$ indépendantes : $V(X+Y)=V(X)+V(Y)$.</li>
+<li>Échantillon de taille $n$ ($X_1,\dots,X_n$ indépendantes, même loi) : $S_n=X_1+\dots+X_n$, $M_n=\dfrac{S_n}n$ ; $E(S_n)=nE(X)$, $V(S_n)=nV(X)$, $E(M_n)=E(X)$, $V(M_n)=\dfrac{V(X)}n$.</li>
+<li>Bienaymé-Tchebychev : $P\big(|X-E(X)|\geqslant\delta\big)\leqslant\dfrac{V(X)}{\delta^2}$ ($\delta>0$).</li>
+<li>Inégalité de concentration : $P\big(|M_n-E(X)|\geqslant\delta\big)\leqslant\dfrac{V(X)}{n\delta^2}$. Loi des grands nombres : cette probabilité tend vers $0$.</li>
+</ul></section>
+
+<p class="note contact" style="margin-top:30px">Une erreur, une formule qui manque ? Écris-moi : <a href="mailto:misterderys94@gmail.com">misterderys94@gmail.com</a> ou <a href="mailto:deryser39@gmail.com">deryser39@gmail.com</a>. M. Derys</p>
+</div>
+<script>
+window.addEventListener('load',()=>{if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,strict:'ignore'})});
+if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body></html>

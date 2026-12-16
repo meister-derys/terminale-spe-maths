@@ -1,0 +1,37 @@
+/* Pages annexes de la Terminale spé (formulaire, algorithmes) : même habillage « carnet » que le site */
+:root{--bg:#f4efe3;--surface:#fffdf7;--fg:#16171d;--muted:#5d5a52;--line:#d9d1bd;--soft:#fff3c4;--hi:#ffd23f;--red:#e4572e;
+  --ana:#2a6f97;--geo:#2d8a5f;--pro:#c2571a;--ok:#1e6b45;--ink:2px solid var(--fg);--sh:4px 4px 0 var(--fg);
+  --font:'Source Sans 3',system-ui,sans-serif;--serif:'STIX Two Text',Georgia,serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--fg);font:18px/1.55 var(--font);background-color:var(--bg);
+  background-image:linear-gradient(rgba(22,23,29,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(22,23,29,.045) 1px,transparent 1px);background-size:26px 26px}
+.in{max-width:860px;margin:0 auto;padding:18px 16px 60px}
+.top{display:flex;justify-content:space-between;gap:12px;border-bottom:var(--ink);padding-bottom:8px;font-family:var(--serif);font-style:italic;font-size:.95rem}
+.top a{color:var(--fg);font-weight:600}
+.kicker{margin:26px 0 4px;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+h1{font-family:var(--serif);font-size:clamp(2.2rem,8vw,3.2rem);line-height:1.02;margin:0 0 10px}
+h1 mark{background:linear-gradient(transparent 58%,var(--hi) 58%,var(--hi) 92%,transparent 92%);color:inherit;font-style:italic;padding:0 .06em}
+.lead{color:var(--muted);max-width:38em;margin:0}
+.b{font:inherit;font-size:.95rem;font-weight:600;min-height:44px;padding:8px 14px;border:var(--ink);border-radius:8px;background:var(--surface);color:var(--fg);cursor:pointer;box-shadow:3px 3px 0 var(--fg)}
+.b:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--fg)}.b.p{background:var(--fg);color:var(--surface)}
+.b:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.toc a{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border:1.5px solid var(--fg);border-radius:999px;color:var(--fg);text-decoration:none;font-size:.9rem;background:var(--surface)}
+.toc a::before{content:'';width:10px;height:10px;border-radius:50%;margin-right:8px;background:var(--c)}
+.ana{--c:var(--ana)}.geo{--c:var(--geo)}.pro{--c:var(--pro)}
+.carte{background:var(--surface);border:var(--ink);border-radius:10px;box-shadow:var(--sh);padding:16px 20px;margin-top:22px;border-top:8px solid var(--c)}
+.carte h2{font-family:var(--serif);font-size:1.35rem;margin:0 0 4px}
+.carte h2 .no{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:30px;padding:0 6px;border-radius:7px;background:var(--c);color:#fff;font-size:1rem;margin-right:8px;vertical-align:middle}
+.carte h3{font-size:1rem;margin:14px 0 4px;color:var(--c)}
+.carte ul{margin:4px 0;padding-left:20px}.carte li{margin:4px 0}
+table.f{border-collapse:collapse;width:100%;margin:6px 0}table.f td,table.f th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.f th{background:var(--soft);font-weight:700}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.tab{overflow-x:auto}
+.note{color:var(--muted);font-size:.92rem}.note a{color:var(--fg)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media print{body{background:#fff;font-size:12.5px}.toc,.top a,.noprint{display:none}.carte{box-shadow:none;break-inside:avoid;margin-top:10px;padding:8px 12px}.in{max-width:none;padding:0}h1{font-size:1.8rem}}
+.carte p,.carte li{overflow-x:auto;overflow-y:hidden}
+@media (max-width:420px){.carte{padding:14px 12px}.in{padding-left:12px;padding-right:12px}}
